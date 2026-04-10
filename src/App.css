@@ -1,0 +1,142 @@
+/* LAYOUT */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+section {
+  margin-bottom: 50px;
+  color: #1e293b;
+}
+
+/* PROJECT CARD */
+.project-card {
+  background: #1e293b;
+  color: aliceblue;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  background: #647da0;
+  box-shadow: 10px 12px 0.5rem rgba(0,0,0,0.5);
+}
+
+/* FLEX LAYOUT FOR TEXT + IMAGE */
+.project-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.project-text {
+  flex: 1;
+}
+
+/* IMAGE FIX */
+.project-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #38bdf8;
+  flex-shrink: 0;
+  transition: 0.3s ease;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.05);
+}
+
+/* PROFILE IMAGE */
+.profile-img {
+  margin-top: 20px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* PROFILE WRAPPER (ROTATING BORDER) */
+.profile-wrapper {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 20px auto;
+}
+
+.profile-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 5px solid #1e293b;
+  outline: dotted 5px #1e293b;
+  box-shadow: 0 0 0 1.5px rgb(155, 154, 185);
+  animation: spin 50s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SOCIAL ICONS */
+.socials {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.socials a {
+  font-size: 28px;
+  transition: 0.3s ease;
+}
+
+.socials a:hover {
+  color: #38bdf8;
+  transform: scale(1.2);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .project-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-img {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 50%;
+  }
+}
